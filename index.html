@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سيستم باب المطعم</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Saira+Extra+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#060708;--ink:#f8f8f8;--soft:#171717;--line:#3b362c;--mut:#aaa9a9;--busy:#bf9f66;--red:#ff7a6e;--saf:#bf9f66;--on:#060708;--cta:#960500}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:800}h3{font-size:16px;font-weight:600}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 12px}
+input,select{width:100%}button{cursor:pointer;font-weight:600}label{display:block;font-size:14px;color:var(--mut)}
+.go{background:var(--cta);border-color:var(--cta);color:#fff}button:disabled{opacity:.45}.bad{color:var(--red)}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}[hidden]{display:none!important}
+.mut{color:var(--mut);font-size:14px}.wrap{max-width:1240px;margin:auto;padding:16px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#000;color:#fff;border-bottom:1px solid var(--line)}header .wrap{padding-bottom:0}
+header h1{font:600 42px/1.1 'Saira Extra Condensed',Cairo,sans-serif;text-align:center}main h2{border-inline-start:6px solid var(--cta);padding-inline-start:10px;line-height:1.3}#sum{text-align:center;color:#c9c9cf;font-size:15px}
+nav{display:flex;overflow-x:auto;margin-top:10px}nav button{flex:1 0 auto;background:none;border:0;border-radius:10px 10px 0 0;color:#c9c9cf;padding:8px 14px}
+nav button[aria-current=true]{color:var(--saf);box-shadow:inset 0 -3px var(--saf)}
+#msg{background:var(--saf);color:var(--on);padding:10px 16px;text-align:center;font-weight:600}
+</style>
+<header><div class="wrap"><h1 id="rname">Bremer</h1><p id="sum">بيحمّل…</p>
+<nav id="nav" hidden><button data-v="door" aria-current="true">الباب</button><button data-v="book">الحجوزات</button><button data-v="hall">الصالة</button><button data-v="rep">التقرير</button><button data-v="set">الإعدادات</button></nav></div></header>
+<style>#login{max-width:400px;margin:auto;padding:32px 16px;display:grid;gap:14px}#login form{display:grid;gap:12px}#who{display:flex;justify-content:space-between;align-items:center;gap:10px}#who button{min-height:36px;padding:2px 12px;font-size:14px}
+#slist .item{grid-template-columns:minmax(0,1fr) 150px;align-items:center}</style>
+<section id="login" hidden><h2 id="l-h">دخول الموظفين</h2><form id="lf"><label id="l-cw" hidden>كود التفعيل<input id="l-cd" autocomplete="off" dir="ltr"></label><label>اسم المستخدم<input id="l-nm" autocomplete="username" maxlength="14" required></label><label>الرقم السري<input id="l-pw" type="password" autocomplete="current-password" minlength="8" required></label><p id="l-er" class="bad" role="alert"></p><button class="go" id="l-go">ادخل</button></form><button id="l-sw">أول مرة؟ فعّل حساب صاحب السيستم</button></section>
+<div id="msg" role="status" hidden></div>
+<style>
+#door{display:grid;gap:24px}@media(min-width:900px){#door{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+form.add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:var(--soft);padding:14px;border-radius:14px}
+.full{grid-column:1/-1}.step{display:grid;grid-template-columns:48px 1fr 48px;gap:6px}.step input{text-align:center;font-weight:800;font-size:20px}.step button{font-size:22px;padding:0}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.no{font-size:26px;font-weight:800;line-height:1.2;text-align:center}.item.call .no{background:var(--saf);color:var(--on);border-radius:10px;align-self:start;padding:6px 0}
+.who{background:none;border:0;padding:0;text-align:start;min-height:0;font-size:17px}.item .row{grid-column:1/-1}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:10px}
+.map button{padding:6px 4px;border:0;background:var(--soft);border-radius:14px;line-height:1.3;font-size:13px}
+.map svg{display:block;width:100%;max-width:92px;margin:auto}.map .on{outline:3px solid #fff}.map b{font-size:14px}
+.free .t{fill:var(--bg);stroke:#8f8f8f}.free .c{fill:#4a4a4a}.free text{fill:var(--ink)}
+.busy .t{fill:var(--busy);stroke:var(--busy)}.busy .c{fill:var(--busy)}.busy text{fill:var(--on)}.late text{fill:#fff}
+.late .t{fill:#960500;stroke:#960500}.late .c{fill:#960500}
+svg text{font-weight:800;font-size:26px;text-anchor:middle}
+.empty{padding:18px 0;color:var(--mut)}
+</style>
+<main class="wrap" id="app" hidden><p id="who"><span class="mut"></span><button id="lo">خروج</button></p>
+<section id="door"><div>
+<form class="add" id="wf"><h2 class="full">عميل جديد</h2>
+<label>الموبايل<input id="w-ph" inputmode="tel" autocomplete="off"></label><label>الاسم<input id="w-nm" autocomplete="off" required maxlength="60"></label>
+<div><label for="w-pp">عدد الأفراد</label><div class="step"><button type="button" data-st="1" aria-label="زوّد فرد">+</button><input id="w-pp" inputmode="numeric" value="2"><button type="button" data-st="-1" aria-label="نقّص فرد">−</button></div></div>
+<label>ملاحظات<input id="w-nt" autocomplete="off" maxlength="200"></label>
+<p id="known" class="full" hidden></p><p id="eta" class="full" style="font-weight:600"></p>
+<button class="go full" id="w-go">سجّل وادّيله رقم</button></form>
+<div id="near" style="margin-top:22px"></div>
+<h2 style="margin-top:22px">قائمة الانتظار</h2><div id="queue"></div></div>
+<div><h2>الترابيزات</h2><p class="mut" id="tsum"></p><div class="map" id="map1"></div></div></section>
+
+<style>
+.hours{display:flex;overflow-x:auto;gap:6px;padding:12px 2px}.hours button{flex:0 0 auto;padding:4px 10px;text-align:center;line-height:1.35;font-size:14px}
+.hours b{display:block;font-size:20px}.hours .over{background:#960500;border-color:#960500;color:#fff}.hours .on{outline:2px solid var(--saf)}
+#book{display:grid;gap:20px}@media(min-width:900px){#book{grid-template-columns:380px minmax(0,1fr);align-items:start}}
+</style>
+<section id="book" hidden><form class="add" id="bf"><h2 class="full">حجز مسبق</h2>
+<label>اليوم<input type="date" id="b-dt" required></label><label>الساعة<input type="time" id="b-tm" required></label>
+<label>الموبايل<input id="b-ph" inputmode="tel" autocomplete="off"></label><label>الاسم<input id="b-nm" autocomplete="off" required maxlength="60"></label>
+<label>عدد الأفراد<input id="b-pp" inputmode="numeric" value="4"></label><label>ملاحظات<input id="b-nt" autocomplete="off" maxlength="200"></label>
+<button class="go full" id="b-go">سجّل الحجز</button></form>
+<div><h2 id="bh">حجوزات النهارده</h2><div class="hours" id="hrs"></div><div id="blist"></div></div></section>
+
+<section id="hall" hidden><h2>دوس على الترابيزة أول ما تفضى</h2><p class="mut" id="hsum"></p><div class="map" id="map2" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div></section>
+
+<style>
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin:18px 0 26px}.big b{display:block;font-size:40px;line-height:1.1;font-weight:800}
+.bar{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:6px 0}.bar i{display:block;height:26px;border-radius:6px;background:#5a5a5a}.bar.top i{background:var(--saf)}
+#tset{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:12px 0}
+</style>
+<section id="rep" hidden><div class="row"><h2>تقرير يوم</h2><input type="date" id="r-dt" style="width:auto"><button id="r-cp">انسخ التقرير</button></div><div id="rbody"></div></section>
+
+<section id="set" hidden><form id="sf"><h2>الإعدادات</h2><div class="add" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px">
+<label>اسم المطعم<input id="s-nm" maxlength="40"></label><label>قعدة الترابيزة بالدقيقة<input id="s-st" inputmode="numeric"></label>
+<label>تنبيه لما حجوزات الساعة توصل<input id="s-cp" inputmode="numeric"></label><label>أول ساعة للحجز<select id="s-a"></select></label><label>آخر ساعة للحجز<select id="s-b"></select></label><label>عدد الترابيزات<input id="s-ct" inputmode="numeric"></label></div>
+<h3 style="margin-top:18px">كراسي كل ترابيزة</h3><div id="tset"></div><button class="go">احفظ الإعدادات</button></form>
+<h2 style="margin-top:34px">الموظفين</h2><form class="add" id="stf" style="margin-top:10px"><label>اسم المستخدم<input id="n-nm" autocomplete="off" maxlength="14" required></label><label>الشغلانة<select id="n-rl"><option value="door">موظف الباب</option><option value="hall">الصالة</option></select></label><label class="full">الرقم السري (8 حروف أو أكتر)<input id="n-pw" type="password" autocomplete="new-password" minlength="8" required></label><button class="go full" id="n-go">ضيف الموظف</button></form><div id="slist"></div>
+<h3 style="margin-top:34px">بعد ما تخلص تجربة</h3><p class="mut">بيمسح كل اللي اتسجل النهارده، ومش هينفع يرجع.</p><button id="wipe" class="bad" style="margin-top:8px">امسح بيانات النهارده</button></section>
+</main>
+<style>
+dialog{border:1px solid var(--line);border-radius:18px;background:#171717;color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto;padding:18px}dialog::backdrop{background:#000b}
+dialog .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#toast{position:fixed;inset-inline:12px;bottom:14px;margin:auto;max-width:480px;background:#242424;color:#fff;border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9;border:1px solid #bf9f66}#toast button{background:var(--saf);color:var(--on);border:0}
+</style>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden><span></span><button>رجّع</button></div>
+<script src="vendor/supabase.js"></script><script src="db.js"></script>
+<script>{
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dg=s=>String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const num=(s,a,b,d)=>{const n=parseInt(dg(s),10);return Number.isFinite(n)?Math.min(b,Math.max(a,n)):d};
+const phone=s=>{let p=dg(s).replace(/\D/g,'');if(p.startsWith('0020'))p=p.slice(4);else if(p.startsWith('20')&&p.length===12)p=p.slice(2);if(p.length===10&&p[0]==='1')p='0'+p;return p};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const CUT=5,biz=()=>ymd(new Date(Date.now()-CUT*36e5)); // اليوم بيقلب 5 الفجر
+const nowM=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes();return m<CUT*60?m+1440:m};
+const clock=m=>{m%=1440;const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' ص':' م')};
+const hr=h=>((h%24)%12||12)+((h%24)<12?' ص':' م');
+const mins=t=>Math.max(0,Math.floor((Date.now()-t)/6e4));
+const ppl=n=>n===1?'فرد واحد':n===2?'فردين':n<=10?n+' أفراد':n+' فرد';
+const DEF={name:'Bremer',stay:60,cap:7,from:15,to:25,seats:[2,2,2,2,2,2,4,4,4,4,4,4,4,4,4,4,6,6,6,6]};
+let C=DEF,db=null,ready=false,P=[],D=[],today=biz(),day=today,view='door',hour=null,un1,un2,known=null;
+const me='t'+Math.random().toString(36).slice(2);
+const col=d=>db.collection('days/'+d+'/parties');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* رسايل */
+let tt;const toast=(s,undo)=>{const t=$('toast');t.firstChild.textContent=s;const b=t.lastChild;b.hidden=!undo;b.onclick=()=>{t.hidden=true;run(undo)};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?9000:4500)};
+const run=async f=>{if(!ready){toast('لسه مفيش اتصال بالبيانات، استنى لحظة');return false}try{return (await f())!==false}catch(x){console.error(x);toast(x?.code==='invalid_argument'?'حسابك مالوش صلاحية تعديل. اطلبها من صاحب السيستم':x?.code==='quota_exceeded'?'مساحة البيانات خلصت، لازم تتمسح أيام قديمة':'ما اتحفظتش، جرّب تاني');return false}};
+/* قفل قصير عشان جهازين ما ياخدوش نفس الرقم أو نفس الترابيزة */
+const lock=async f=>{const L=db.doc('locks/door');for(let i=0;i<14;i++){const r=await L.acquire({holder:me,ttlMs:2000});if(r.acquired)return f();await wait(Math.min(2200,Math.max(350,Date.parse(r.expiresAt)-Date.now()||600))+Math.random()*200)}throw{code:'unavailable'}};
+const all=async d=>(await col(d).get()).docs.map(s=>({id:s.id,...s.data()}));
+
+/* حسابات */
+const live=()=>P.filter(p=>p.st==='in');
+const at=n=>live().find(p=>(p.tb||[]).includes(n));
+const queue=()=>P.filter(p=>p.k==='w'&&(p.st==='wait'||p.st==='call')).sort((a,b)=>a.no-b.no);
+const soon=()=>P.filter(p=>p.k==='r'&&(p.st==='here'||p.st==='book'&&p.tm-nowM()<=60)).sort((a,b)=>a.tm-b.tm);
+const eta=(n,ahead)=>{const T=C.seats.map((s,i)=>{const p=at(i+1);return{s,t:p?Math.max(5,C.stay-mins(p.in)):0}}),mx=Math.max(...C.seats);
+ const take=k=>{k=Math.min(k,mx);const x=T.filter(t=>t.s>=k).sort((a,b)=>a.t-b.t||a.s-b.s)[0],w=x.t;x.t=w+C.stay;return w};
+ for(const q of[...soon().filter(p=>p.st==='here'||p.tm-nowM()<=30),...ahead])take(q.pp);return Math.ceil(take(n)/5)*5};
+const etaT=m=>m?'حوالي '+m+' دقيقة':'فيه ترابيزة تناسبه دلوقتي';
+const pick=n=>{const f=C.seats.map((s,i)=>({s,n:i+1})).filter(t=>!at(t.n)),o=f.filter(t=>t.s>=n).sort((a,b)=>a.s-b.s)[0];if(o)return[o.n];let r=[],k=0;for(const t of f.sort((a,b)=>b.s-a.s)){if(k>=n)break;r.push(t.n);k+=t.s}return k>=n?r.sort((a,b)=>a-b):[]};
+
+/* رسم */
+const svg=(n,s)=>{let c='';for(let i=0;i<s;i++){const a=(i/s)*2*Math.PI-Math.PI/2;c+=`<circle class="c" cx="${50+39*Math.cos(a)}" cy="${50+39*Math.sin(a)}" r="${s>8?6:8}"/>`}return `<svg viewBox="0 0 100 100" aria-hidden="true">${c}<circle class="t" cx="50" cy="50" r="27" stroke-width="3"/><text x="50" y="59">${n}</text></svg>`};
+const tile=(n,sel)=>{const s=C.seats[n-1],p=at(n),m=p?mins(p.in):0;return `<button type="button" data-t="${n}" class="${p?m>=C.stay?'late':'busy':'free'}${sel?' on':''}" aria-label="ترابيزة ${n}">${svg(n,s)}${p?`<b>${e(p.nm)}</b><br>${m} دقيقة`:`<b>فاضية</b><br>${s} كراسي`}</button>`};
+const wa=(p,s,t)=>p.ph?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${p.ph[0]==='0'?'2'+p.ph:p.ph}?text=${encodeURIComponent(s)}">${t||'واتساب'}</a>`:'';
+const st={book:'لسه ما وصلش',here:'وصل ومستني ترابيزة',in:'قاعد',out:'خلّص ومشي',no:'لم يحضر',x:'ملغي'};
+const left=(p,i,m)=>`أهلاً ${p.nm}، رقمك ${p.no} في ${C.name}.\n${i?'قدامك '+(i===1?'عميل واحد':i===2?'عميلين':i<=10?i+' عملاء':i+' عميل'):'الدور الجاي عليك'}، ${m?`وفاضلك حوالي ${m} دقيقة`:'وترابيزتك قربت تجهز'}.\n${m>15?'هنبعتلك لما دورك يقرب.':'ياريت تكون قريب من الباب.'}`;
+const wrow=(p,i,q)=>{const m=eta(p.pp,q.slice(0,i));return `<div class="item ${p.st}"><div class="no">${p.no}</div><div><button class="who" data-a="info" data-id="${p.id}">${e(p.nm)}</button><div class="mut">${ppl(p.pp)}، مستني من ${mins(p.at)} دقيقة. ${p.st==='call'?'<b class="bad">اتنادى عليه</b>':`قدامه ${i}، ${etaT(m)}`}</div>${p.nt?`<div>${e(p.nt)}</div>`:''}</div><div class="row"><button class="go" data-a="seat" data-id="${p.id}">سكّن</button>${p.st==='wait'?`<button data-a="call" data-id="${p.id}">نادي</button>`:''}${wa(p,p.st==='call'?`أهلاً ${p.nm}، ترابيزتك جاهزة في ${C.name}. مستنيينك على الباب.`:left(p,i,m),p.st==='call'?'ابعتله ييجي':'ابعتله فاضله قد إيه')}<button data-a="no" data-id="${p.id}">لم يحضر</button></div></div>`};
+const brow=(p,d)=>{const l=d===today&&p.st==='book'?nowM()-p.tm:0,ed=d===today;return `<div class="item ${p.st==='here'?'call':''}"><div class="no">${p.no}</div><div><button class="who" data-a="info" data-id="${p.id}">${e(p.nm)}</button><div class="mut"><b>${clock(p.tm)}</b>، ${ppl(p.pp)}، ${l>=10?`<b class="bad">متأخر ${l} دقيقة</b>`:st[p.st]}${p.st==='in'?' على ترابيزة '+p.tb.join(' و'):''}</div>${p.nt?`<div>${e(p.nt)}</div>`:''}</div>${p.st==='book'||p.st==='here'?`<div class="row">${ed?`<button class="go" data-a="seat" data-id="${p.id}">${p.st==='here'?'سكّن':'وصل'}</button>`:''}${wa(p,`أهلاً ${p.nm}، بنأكد حجزك في ${C.name} يوم ${d} الساعة ${clock(p.tm)}، ${ppl(p.pp)}.`)}${ed?`<button data-a="no" data-id="${p.id}">لم يحضر</button>`:''}</div>`:''}</div>`};
+const draw=()=>{
+ const q=queue(),N=C.seats.length,b=C.seats.filter((_,i)=>at(i+1)).length,s=soon();
+ $('rname').textContent=C.name;if(ready)$('sum').textContent=`${q.length} في الانتظار، ${N-b} ترابيزة فاضية من ${N}، ${live().reduce((a,p)=>a+p.pp,0)} فرد قاعدين`;
+ if(view==='door'){$('queue').innerHTML=q.map(wrow).join('')||'<p class="empty">مفيش حد مستني. أول عميل تسجله هيظهر هنا برقمه.</p>';
+  $('near').innerHTML=s.length?`<h2>حجوزات دلوقتي وخلال ساعة</h2><p class="mut">${s.length} حجز، ${ppl(s.reduce((a,p)=>a+p.pp,0))}. خلي لهم ترابيزات.</p>`+s.map(p=>brow(p,today)).join(''):'';
+  $('tsum').textContent='دوس على ترابيزة فاضية عشان تسكّن، أو مشغولة عشان تفضّيها أو تنقلها.';$('map1').innerHTML=C.seats.map((_,i)=>tile(i+1)).join('');hint()}
+ if(view==='hall'){$('hsum').textContent=`${b} مشغولة. الأحمر عدّى ${C.stay} دقيقة.`;$('map2').innerHTML=C.seats.map((_,i)=>tile(i+1)).join('')}
+ if(view==='book')drawB();if(view==='rep')drawR()};
+const L=()=>day===today?P:D;
+const drawB=()=>{const R=L().filter(p=>p.k==='r'&&p.st!=='x');$('bh').textContent=day===today?'حجوزات النهارده':'حجوزات يوم '+day;
+ let h='';for(let i=C.from;i<=C.to;i++){const n=R.filter(p=>Math.floor(p.tm/60)===i&&p.st!=='no').length;h+=`<button type="button" data-h="${i}" class="${n>=C.cap?'over':''}${hour===i?' on':''}">${hr(i)}<b>${n}</b></button>`}
+ const sl=$('hrs').scrollLeft;$('hrs').innerHTML=h;$('hrs').scrollLeft=sl;
+ const ord={here:0,book:1,in:2,out:3,no:4};
+ $('blist').innerHTML=R.filter(p=>hour===null||Math.floor(p.tm/60)===hour).sort((a,b)=>ord[a.st]-ord[b.st]||a.tm-b.tm||a.no-b.no).map(p=>brow(p,day)).join('')||'<p class="empty">مفيش حجوزات هنا لسه.</p>'};
+let repT='';const drawR=()=>{const A=L(),I=A.filter(p=>p.in),g=I.reduce((a,p)=>a+p.pp,0),W=I.filter(p=>p.k==='w'&&!p.q),aw=W.length?Math.round(W.reduce((a,p)=>a+(p.in-p.at)/6e4,0)/W.length):0,F=I.filter(p=>p.out),as=F.length?Math.round(F.reduce((a,p)=>a+(p.out-p.in)/6e4,0)/F.length):0,no=A.filter(p=>p.st==='no').length,x=A.filter(p=>p.st==='x').length;
+ const H={};for(const p of I){const h=new Date(p.in).getHours(),k=h<CUT?h+24:h;H[k]=(H[k]||0)+p.pp}const K=Object.keys(H).map(Number).sort((a,b)=>a-b),mx=Math.max(0,...Object.values(H)),pk=K.find(k=>H[k]===mx);
+ const r=[['فرد دخلوا',g],['مجموعة قعدت',I.length],['حجز مسبق وصل',I.filter(p=>p.k==='r').length],['لم يحضر',no],['ملغي',x],['دقيقة متوسط الانتظار',aw],['دقيقة متوسط القعدة',as]];
+ repT=`تقرير ${C.name} يوم ${day}\n`+r.map(([a,b])=>`${a}: ${b}`).join('\n')+(mx?`\nأكتر ساعة زحمة: ${hr(pk)} (${ppl(mx)})`:'');
+ $('rbody').innerHTML=A.length?`<div class="big">${r.map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}</div>`+(mx?`<h3>أكتر ساعة زحمة كانت ${hr(pk)}</h3>`+K.map(k=>`<div class="bar${H[k]===mx?' top':''}"><span>${hr(k)}</span><i style="width:${H[k]/mx*100}%"></i><b>${H[k]}</b></div>`).join(''):'<p class="empty">لسه محدش دخل.</p>'):'<p class="empty">مفيش حاجة متسجلة في اليوم ده.</p>'};
+const hint=()=>{$('eta').textContent='الانتظار المتوقع: '+etaT(eta(num($('w-pp').value,1,60,2),queue()))};
+
+/* تغيير الحالة، مع رجوع */
+const find=id=>P.find(p=>p.id===id)||D.find(p=>p.id===id);
+const dOf=id=>P.some(p=>p.id===id)?today:day;
+const cust=(p,v)=>{if(!p.ph)return Promise.resolve();const r=db.doc('customers/'+p.ph);return r.get().then(s=>s.exists?r.update({name:p.nm,log:{[p.id]:v}}):r.set({name:p.nm,log:{[p.id]:v}})).catch(x=>console.error(x))};
+const change=(id,o,msg)=>run(async()=>{const p=find(id),d=dOf(id);if(!p)return false;const old={};for(const k in o)old[k]=p[k]??null;await col(d).doc(id).update(o);if('st'in o)cust(p,o.st==='no'?'no':o.st==='in'||o.st==='out'?'in':'');
+ toast(msg,async()=>{if(old.st==='in'){const ok=await lock(async()=>{const A=await all(d);if(A.some(q=>q.id!==id&&q.st==='in'&&q.tb.some(t=>p.tb.includes(t))))return false;await col(d).doc(id).update(old)});if(ok===false){toast('الترابيزة قعد عليها حد تاني');return}}else await col(d).doc(id).update(old);if('st'in o)cust(p,old.st==='in'?'in':'');toast('رجعت زي ما كانت')})});
+const seat=(id,tb)=>run(()=>lock(async()=>{const A=await all(today),p=A.find(q=>q.id===id);if(!p||p.st==='out'){toast('العميل ده حالته اتغيرت من جهاز تاني');return false}
+ if(A.some(q=>q.id!==id&&q.st==='in'&&q.tb.some(t=>tb.includes(t)))){toast('الترابيزة اتاخدت من جهاز تاني، اختار غيرها');return false}
+ const mv=p.st==='in',old={st:p.st,tb:p.tb??null,in:p.in??null};await col(today).doc(id).update(mv?{tb}:{st:'in',tb,in:Date.now()});if(!mv)cust(p,'in');
+ toast(`${p.nm} على ترابيزة ${tb.join(' و')}`,mv?null:async()=>{await col(today).doc(id).update(old);cust(p,'');toast('رجعت زي ما كانت')})}));
+
+/* النوافذ */
+const dl=$('dlg'),open=h=>{dl.innerHTML=h;if(!dl.open)dl.showModal()};let S=null;
+const picker=id=>{const p=find(id);S={id,tb:pick(p.pp)};const go=()=>{const s=S.tb.reduce((a,n)=>a+C.seats[n-1],0),f=C.seats.map((_,i)=>i+1).filter(n=>!at(n));
+ open(`<h2>${p.st==='in'?'انقل':'سكّن'} ${e(p.nm)}</h2><p class="mut">${ppl(p.pp)}. تقدر تختار أكتر من ترابيزة.</p>${f.length?`<div class="map">${f.map(n=>tile(n,S.tb.includes(n))).join('')}</div>`:'<p class="empty">كل الترابيزات مشغولة دلوقتي.</p>'}<p style="margin:12px 0;font-weight:600">${S.tb.length?`ترابيزة ${S.tb.join(' و')}، ${s} كراسي${s<p.pp?'. <span class="bad">الكراسي أقل من العدد</span>':''}`:'لسه ما اخترتش ترابيزة'}</p><div class="row"><button class="go" data-a="ok" ${S.tb.length?'':'disabled'}>${p.st==='in'?'انقله':'سكّن'}</button>${p.st==='book'?'<button data-a="here">وصل، يستنى شوية</button>':''}<button data-a="close">اقفل</button></div>`)};S.go=go;go()};
+const info=id=>{const p=find(id);S={id};open(`<h2>${e(p.nm)}</h2><p class="mut">${p.k==='r'?'حجز '+clock(p.tm):'رقم '+p.no}، ${p.k==='w'&&p.st==='wait'?`قدامه ${queue().findIndex(q=>q.id===id)}`:p.k==='w'&&p.st==='call'?'اتنادى عليه':st[p.st]}</p><p id="i-h" class="mut"></p><div class="grid"><label>الاسم<input id="i-nm" value="${e(p.nm)}" maxlength="60"></label><label>الموبايل<input id="i-ph" inputmode="tel" value="${e(p.ph)}"></label><label>عدد الأفراد<input id="i-pp" inputmode="numeric" value="${p.pp}"></label><label>ملاحظات<input id="i-nt" value="${e(p.nt)}" maxlength="200"></label></div><div class="row"><button class="go" data-a="save">احفظ</button>${['wait','call','book','here'].includes(p.st)?'<button class="bad" data-a="x">الغي</button>':''}${p.st==='no'||p.st==='x'?`<button data-a="back">رجّعه</button>`:''}<button data-a="close">اقفل</button></div>`);
+ if(p.ph&&db)past(p.ph).then(t=>{if(t&&$('i-h'))$('i-h').textContent=t}).catch(()=>{})};
+const past=async ph=>{const s=await db.doc('customers/'+ph).get();if(!s.exists)return'';const c=s.data(),v=Object.values(c.log||{}),a=v.filter(x=>x==='in').length,b=v.filter(x=>x==='no').length;known=c;return a||b?`${c.name}: جه قبل كده ${a} مرة${b?`، ولم يحضر ${b}`:''}`:''};
+const table=n=>{const p=at(n);S={n,id:p?.id};if(p)return open(`<h2>ترابيزة ${n}</h2><p>${e(p.nm)}، ${ppl(p.pp)}، قاعدين من ${mins(p.in)} دقيقة.</p>${p.nt?`<p>${e(p.nt)}</p>`:''}<div class="row" style="margin-top:14px"><button class="go" data-a="freeT">فضيت</button><button data-a="move">انقلهم</button><button data-a="close">اقفل</button></div>`);
+ const c=[...soon(),...queue()];open(`<h2>ترابيزة ${n}، ${C.seats[n-1]} كراسي</h2>${c.length?'<p class="mut">مين يقعد عليها؟</p>':''}<div style="display:grid;gap:8px;margin:12px 0">${c.map(p=>`<button data-a="on" data-id="${p.id}" style="text-align:start">${e(p.nm)}، ${ppl(p.pp)}${p.pp>C.seats[n-1]?' <span class="bad">(أكتر من الكراسي)</span>':''}</button>`).join('')}</div><h3>زبون دخل على طول من غير دور</h3><div class="row" style="margin-top:8px"><label style="width:120px">عدد الأفراد<input id="q-pp" inputmode="numeric" value="${C.seats[n-1]}"></label><button class="go" data-a="quick" style="align-self:end">قعّده</button><button data-a="close" style="align-self:end">اقفل</button></div>`)};
+const freeT=id=>change(id,{st:'out',out:Date.now()},'الترابيزة بقت فاضية');
+const add=(d,o)=>lock(async()=>{const A=await all(d);if(o.tb&&A.some(q=>q.st==='in'&&q.tb.some(t=>o.tb.includes(t)))){toast('الترابيزة اتاخدت من جهاز تاني');return false}
+ const G=A.filter(p=>p.k===o.k&&(o.k==='w'||Math.floor(p.tm/60)===Math.floor(o.tm/60)));o.no=o.q?0:Math.max(0,...G.map(p=>p.no))+1;await col(d).doc().set(o);return o});
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,id=b.dataset.id||S?.id;
+ if(b.dataset.v)return go(b.dataset.v);
+ if(b.dataset.st){$('w-pp').value=num(+num($('w-pp').value,1,60,2)+ +b.dataset.st,1,60,2);return hint()}
+ if(b.dataset.h){hour=hour===+b.dataset.h?null:+b.dataset.h;return drawB()}
+ if(b.dataset.t){const n=+b.dataset.t;if(dl.contains(b)){S.tb=S.tb.includes(n)?S.tb.filter(x=>x!==n):[...S.tb,n].sort((x,y)=>x-y);return S.go()}if(!ready)return toast('لسه مفيش اتصال بالبيانات');if(view==='hall'){const p=at(n);return p?freeT(p.id):toast('الترابيزة دي فاضية أصلاً')}return table(n)}
+ if(!a)return;
+ if(a==='close')return dl.close();if(a==='info')return info(id);if(a==='seat')return picker(id);if(a==='move')return picker(id);
+ if(a==='call')return change(id,{st:'call'},`نادي على رقم ${find(id).no}`);
+ if(a==='no')return change(id,{st:'no'},'اتسجل إنه لم يحضر');
+ dl.close();
+ if(a==='x')change(id,{st:'x'},'اتلغى');if(a==='back')change(id,{st:find(id).k==='w'?'wait':'book'},'رجع القائمة');
+ if(a==='here')change(id,{st:'here'},'اتسجل إنه وصل ومستني');if(a==='ok')seat(id,S.tb);if(a==='on')seat(id,[S.n]);if(a==='freeT')freeT(id);
+ if(a==='quick'){const n=S.n,pp=num($('q-pp').value,1,60,2),t=Date.now();run(async()=>{const o=await add(today,{k:'w',q:1,nm:'زبون',ph:'',pp,nt:'',st:'in',tb:[n],at:t,in:t});if(o)toast('قعد على ترابيزة '+n)})}
+ if(a==='save'){const p=find(id);change(id,{nm:$('i-nm').value.trim()||p.nm,ph:phone($('i-ph').value),pp:num($('i-pp').value,1,60,p.pp),nt:$('i-nt').value.trim()},'اتحفظ التعديل')}});
+const busyB=async(b,f)=>{b.disabled=true;try{return await run(f)}finally{b.disabled=false}};
+$('wf').onsubmit=async ev=>{ev.preventDefault();const nm=$('w-nm').value.trim();if(!nm)return;const pp=num($('w-pp').value,1,60,2),m=eta(pp,queue());
+ await busyB($('w-go'),async()=>{const o=await add(today,{k:'w',nm,ph:phone($('w-ph').value),pp,nt:$('w-nt').value.trim(),st:'wait',at:Date.now()});if(!o)return false;toast(`رقم ${o.no}: ${nm}، ${etaT(m)}`);$('wf').reset();$('known').hidden=true;hint()})};
+$('bf').onsubmit=async ev=>{ev.preventDefault();const nm=$('b-nm').value.trim(),[h,mi]=$('b-tm').value.split(':').map(Number),d=$('b-dt').value;if(!nm||!d)return;let tm=h*60+mi;if(h<CUT)tm+=1440;
+ if(d<today)return toast('اليوم ده فات');if(tm<C.from*60||tm>=(C.to+1)*60)return toast(`الحجز من ${hr(C.from)} لحد ${clock(C.to*60+59)}`);
+ await busyB($('b-go'),async()=>{const o=await add(d,{k:'r',nm,ph:phone($('b-ph').value),pp:num($('b-pp').value,1,60,2),nt:$('b-nt').value.trim(),st:'book',tm,at:Date.now()});if(!o)return false;
+  const n=(await all(d)).filter(p=>p.k==='r'&&!['x','no'].includes(p.st)&&Math.floor(p.tm/60)===Math.floor(tm/60)).length;toast(`اتحجز ${clock(tm)} برقم ${o.no}`+(n>=C.cap?`. خد بالك، الساعة دي فيها ${n} حجوزات`:''));for(const i of['b-nm','b-ph','b-nt'])$(i).value='';$('b-tm').value=''})};
+let kt;const look=(i,j,box)=>$(i).addEventListener('input',()=>{clearTimeout(kt);known=null;if(box)$(box).hidden=true;const p=phone($(i).value);if(p.length>=10&&ready)kt=setTimeout(()=>past(p).then(t=>{if(phone($(i).value)!==p||!known)return;if(!$(j).value)$(j).value=known.name;if(box&&t){$(box).textContent=t;$(box).hidden=false}}).catch(()=>{}),350)});
+look('w-ph','w-nm','known');look('b-ph','b-nm');$('w-pp').addEventListener('input',hint);
+const setDay=d=>{if(!d)return;day=d;hour=null;$('b-dt').value=d;$('r-dt').value=d;un2?.();un2=null;D=[];if(d!==today&&db)un2=col(d).onSnapshot(s=>{D=s.docs.map(x=>({id:x.id,...x.data()}));draw()},x=>console.error(x));draw()};
+$('b-dt').onchange=ev=>setDay(ev.target.value);$('r-dt').onchange=ev=>setDay(ev.target.value);
+$('r-cp').onclick=()=>navigator.clipboard.writeText(repT).then(()=>toast('التقرير اتنسخ'),()=>toast('النسخ مش متاح هنا'));
+/* الإعدادات */
+const seatF=a=>$('tset').innerHTML=a.map((s,i)=>`<label>ترابيزة ${i+1}<input id="s-t${i}" inputmode="numeric" value="${s}"></label>`).join('');
+const seatV=()=>[...$('tset').querySelectorAll('input')].map(x=>num(x.value,1,20,4));
+const fillS=()=>{$('s-nm').value=C.name;$('s-st').value=C.stay;$('s-cp').value=C.cap;$('s-a').value=C.from;$('s-b').value=C.to;$('s-ct').value=C.seats.length;seatF(C.seats)};
+{let o='';for(let i=8;i<=28;i++)o+=`<option value="${i}">${hr(i)}</option>`;$('s-a').innerHTML=$('s-b').innerHTML=o}
+$('s-ct').onchange=()=>{const n=num($('s-ct').value,1,80,C.seats.length),v=seatV();$('s-ct').value=n;seatF(Array.from({length:n},(_,i)=>v[i]??4))};
+$('sf').onsubmit=ev=>{ev.preventDefault();const s=seatV(),a=+$('s-a').value,b=+$('s-b').value;if(b<a)return toast('آخر ساعة لازم تبقى بعد أول ساعة');if(live().some(p=>p.tb.some(t=>t>s.length)))return toast('فيه ناس قاعدة على ترابيزة هتتشال، فضّيها الأول');
+ run(async()=>{await db.doc('config/main').set({name:$('s-nm').value.trim()||'Bremer',stay:num($('s-st').value,10,300,60),cap:num($('s-cp').value,1,200,7),from:a,to:b,seats:s});toast('الإعدادات اتحفظت')})};
+let w1=0;$('wipe').onclick=async()=>{const b=$('wipe');if(!w1){w1=setTimeout(()=>{w1=0;b.textContent='امسح بيانات النهارده'},5000);b.textContent=`متأكد؟ دوس تاني تمسح ${P.length} تسجيل`;return}clearTimeout(w1);w1=0;b.textContent='امسح بيانات النهارده';await run(async()=>{for(const p of[...P]){if(p.ph&&p.st!=='book')await cust(p,'');await col(today).doc(p.id).delete()}toast('اتمسحت بيانات النهارده')})};
+
+const go=v=>{view=v;for(const s of['door','book','hall','rep','set'])$(s).hidden=s!==v;for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===v);if(v==='set'){fillS();staffList()}if((v==='door'||v==='hall')&&day!==today)setDay(today);draw()};
+const say=s=>{$('msg').textContent=s||'';$('msg').hidden=!s};
+const sub=()=>{un1?.();today=biz();P=[];const T=setTimeout(()=>say('مش قادر أوصل للبيانات دلوقتي. اتأكد من النت.'),10000);
+ un1=col(today).onSnapshot(s=>{P=s.docs.map(x=>({id:x.id,...x.data()}));if(!s.metadata.fromCache){clearTimeout(T);ready=true;say('')}draw()},x=>{clearTimeout(T);ready=false;say('الاتصال بالبيانات وقف. اقفل الصفحة وافتحها تاني.');console.error(x)});setDay(today)};
+/* الدخول والموظفين */
+const RN={owner:'صاحب السيستم',door:'موظف الباب',hall:'الصالة',off:'موقوف'},TABS={owner:['door','book','hall','rep','set'],door:['door','book','hall'],hall:['hall']};
+let role=null,setup=false;
+const myRole=async()=>{const{data:{session}}=await sb.auth.getSession();if(!session)return null;const r=await sb.from('staff').select('name,role').eq('user_id',session.user.id).maybeSingle();if(r.error)throw r.error;return r.data};
+const net=k=>{if(k&&!ready)return;ready=k?ready:false;say(k?'':'مفيش اتصال بالنت. بيحاول تاني لوحده.')};
+const loginUI=m=>{$('login').hidden=false;$('app').hidden=$('nav').hidden=true;$('sum').textContent='سيستم الباب والحجوزات';$('l-er').textContent=m||''};
+const enter=async()=>{let u;try{u=await myRole()}catch(x){console.error(x);loginUI('مش قادر أوصل للسيستم. اتأكد من النت وجرّب تاني.');return}
+ if(!u||!TABS[u.role]){if(u||(await sb.auth.getSession()).data.session)await sb.auth.signOut({scope:'local'});return loginUI(u?'الحساب ده موقوف. كلّم صاحب السيستم.':'')}
+ role=u.role;$('login').hidden=true;$('app').hidden=$('nav').hidden=false;$('who').firstChild.textContent=u.name+'، '+RN[role];for(const b of $('nav').children)b.hidden=!TABS[role].includes(b.dataset.v);
+ $('b-dt').value=$('r-dt').value=today;db=makeStore(net);db.doc('config/main').onSnapshot(s=>{if(s.exists){C={...DEF,...s.data()};draw()}});sub();go(TABS[role][0]);
+ setInterval(()=>{if(biz()!==today)sub();else draw()},30000);
+ setInterval(async()=>{try{const n=await myRole();if(n?.role!==role)location.reload()}catch{}},60000)};
+$('l-sw').onclick=()=>{setup=!setup;$('l-cw').hidden=!setup;$('l-h').textContent=setup?'تفعيل صاحب السيستم':'دخول الموظفين';$('l-go').textContent=setup?'فعّل وادخل':'ادخل';$('l-sw').textContent=setup?'عندي حساب، ادخل':'أول مرة؟ فعّل حساب صاحب السيستم';$('l-pw').autocomplete=setup?'new-password':'current-password';$('l-er').textContent=''};
+$('lf').onsubmit=async ev=>{ev.preventDefault();const b=$('l-go'),name=$('l-nm').value,password=$('l-pw').value;b.disabled=true;$('l-er').textContent='';
+ try{if(setup)await staffCall({action:'setup',code:$('l-cd').value,name,password});const{error}=await sb.auth.signInWithPassword({email:nameMail(name),password});if(error)throw{say:error.status===400?'الاسم أو الرقم السري غلط':error.status===429?'محاولات كتير، استنى دقيقة':'مفيش اتصال، جرّب تاني'};$('l-pw').value=$('l-cd').value='';await enter()}catch(x){$('l-er').textContent=x.say||'حصلت مشكلة، جرّب تاني'}finally{b.disabled=false}};
+$('lo').onclick=async()=>{await sb.auth.signOut({scope:'local'});location.reload()};
+const staffList=async()=>{const{data,error}=await sb.from('staff').select('user_id,name,role').order('created_at');if(error)return;$('slist').innerHTML=data.map(p=>`<div class="item"><b>${e(p.name)}</b>${p.role==='owner'?`<span class="mut">${RN.owner}</span>`:`<select data-u="${p.user_id}" aria-label="شغلانة ${e(p.name)}">${['door','hall','off'].map(k=>`<option value="${k}"${k===p.role?' selected':''}>${RN[k]}</option>`).join('')}</select><button data-pw="${p.user_id}" data-n="${e(p.name)}" class="full">غيّر الرقم السري</button>`}</div>`).join('')};
+const st2=async(o,m)=>{try{await staffCall(o);toast(m);staffList();return true}catch(x){toast(x.say||'ما اتحفظتش، جرّب تاني');staffList();return false}};
+$('stf').onsubmit=async ev=>{ev.preventDefault();$('n-go').disabled=true;if(await st2({action:'add',name:$('n-nm').value,password:$('n-pw').value,role:$('n-rl').value},'الموظف اتضاف'))$('stf').reset();$('n-go').disabled=false};
+$('slist').onchange=ev=>{const u=ev.target.dataset.u;if(u)st2({action:'role',id:u,role:ev.target.value},'اتغيّرت صلاحيته')};
+$('slist').onclick=ev=>{const b=ev.target.closest('[data-pw]');if(!b)return;open(`<h2>رقم سري جديد لـ${e(b.dataset.n)}</h2><form id="pf" class="grid"><input id="p-pw" type="password" autocomplete="new-password" minlength="8" required class="full" aria-label="الرقم السري الجديد"><button class="go">احفظ</button><button type="button" data-a="close">اقفل</button></form>`);$('pf').onsubmit=async v=>{v.preventDefault();if(await st2({action:'pass',id:b.dataset.pw,password:$('p-pw').value},'الرقم السري اتغيّر'))dl.close()}};
+enter();
+}</script></body></html>
